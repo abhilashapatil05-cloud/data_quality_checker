@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Data Quality Checker</title>
+  <meta name="description" content="Audit your dataset schema or CSV data and automatically generate SQL fixes.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <h1>✨ SmartAudit AI</h1>
+        <p>Automated Data Quality Checks & SQL Fixes</p>
+      </div>
+      <div class="api-key-container">
+        <span style="font-size: 0.85rem; padding: 0.4rem 0.8rem; border-radius: 12px; background: rgba(0, 200, 83, 0.2); color: var(--success-green); font-weight: 600;">100% Local Pandas Engine</span>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <!-- Input Area -->
+      <section class="panel">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Dataset Input
+        </h2>
+        
+        <div class="input-area">
+          <div class="upload-container" style="display: flex; gap: 1rem; align-items: center;">
+            <input type="file" id="file-upload" accept=".csv,.txt,.json,.sql" style="display: none;" />
+            <button id="upload-btn" type="button" style="background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border-color); font-size: 0.85rem; padding: 0.5rem 1rem; box-shadow: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Attach File
+            </button>
+            <span id="file-name" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;"></span>
+          </div>
+          <textarea id="data-input" placeholder="Paste your CSV sample data here...&#10;&#10;id,name,email,age&#10;1,John Doe,john@test.com,45&#10;2,Jane Doe,jane,120&#10;3,Bob,, -5&#10;4,Alice Smith,alice@test.com,23" spellcheck="false"></textarea>
+          
+          <div class="controls">
+            <select id="sql-dialect" aria-label="Target SQL Dialect">
+              <option value="PostgreSQL">PostgreSQL</option>
+              <option value="Snowflake">Snowflake</option>
+              <option value="BigQuery">BigQuery</option>
+              <option value="MySQL">MySQL</option>
+            </select>
+            <button id="run-audit-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Run Audit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Output Area -->
+      <section class="panel">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Quality Audit Results
+        </h2>
+        
+        <div class="output-area">
+          <div id="placeholder" class="placeholder-state">
+            <div class="placeholder-icon">📊</div>
+            <p>Awaiting data input.<br/>Paste your data to generate an audit.</p>
+          </div>
+          
+          <div id="loader" class="loader"></div>
+          
+          <div id="results" class="results-content">
+            
+            <div class="cards" id="audit-cards">
+              <!-- Dynamically populated cards -->
+            </div>
+            
+            <div class="sql-container">
+              <div class="sql-header">
+                <h3>Remediation Script (<span id="dialect-label">PostgreSQL</span>)</h3>
+                <button class="copy-btn" id="copy-sql-btn">Copy SQL</button>
+              </div>
+              <pre class="sql-block" id="sql-output">-- SQL fixes will appear here</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
